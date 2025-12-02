@@ -1,7 +1,8 @@
+import 'package:cubit_and_bloc_app/bloc/user/user_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'bloc/users/user_cubit.dart';
+
 import 'pages/page1_page.dart';
 import 'pages/page2_page.dart';
 
@@ -14,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => UsersCubit()),
+        BlocProvider(create: (_) => UserBloc()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

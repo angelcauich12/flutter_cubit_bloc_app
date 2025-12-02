@@ -1,15 +1,14 @@
+import 'package:cubit_and_bloc_app/bloc/user/user_bloc.dart';
 import 'package:cubit_and_bloc_app/models/user.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../bloc/users/user_cubit.dart';
 
 class Page2Page extends StatelessWidget {
   const Page2Page({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final userCubit = context.read<UsersCubit>();
+    final userBloc = BlocProvider.of<UserBloc>(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -29,21 +28,21 @@ class Page2Page extends StatelessWidget {
                     'Product Manager'
                   ]);
 
-                  userCubit.setUser(newUser);
+                  userBloc.add(ActivateUser(newUser));
+
+                  // userCubit.setUser(newUser);
                 },
                 child: const Text('Establecer Usuario')),
             MaterialButton(
                 color: Colors.blue,
                 onPressed: () {
-                  userCubit.changeAge(30);
+                  userBloc.add(ChangeUserAge(30));
                 },
                 child: const Text('Cambiar Edad')),
             MaterialButton(
                 color: Colors.blue,
                 onPressed: () {
-
-                  userCubit.addProfession('Nueva Profesión');
-
+                  userBloc.add(AddProfession('Nueva Profesión'));
                 },
                 child: const Text('Añadir Profesión')),
           ],

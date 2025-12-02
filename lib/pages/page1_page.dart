@@ -1,4 +1,5 @@
-import 'package:cubit_and_bloc_app/bloc/users/user_cubit.dart';
+import 'package:cubit_and_bloc_app/bloc/user/user_bloc.dart';
+
 import 'package:cubit_and_bloc_app/models/user.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,8 +13,9 @@ class Page1Page extends StatelessWidget {
       appBar: AppBar(
         actions: [
           IconButton(
-              icon: const Icon(Icons.logout_rounded),
-              onPressed: () => context.read<UsersCubit>().clearUser())
+              onPressed: () =>
+                  BlocProvider.of<UserBloc>(context).add(DeleteUser()),
+              icon: const Icon(Icons.logout))
         ],
         backgroundColor: Colors.blue,
         title: const Text('Page 1'),
@@ -32,26 +34,15 @@ class _BodyScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<UsersCubit, UserState>(builder: (_, state) {
-      switch (state) {
-        case UserInitial():
-          return const Center(child: Text('No hay usuario seleccionado'));
-
-        case UserLoaded():
-          return UserInformation(user: state.user);
+    return BlocBuilder<UserBloc, UserState>(builder: (_, state) {
+      switch (state.existUser) {
+        case true:
+          return UserInformation(user: state.user!);
 
         default:
-          return const Center(child: CircularProgressIndicator());
+          return const Center(child: Text('No hay usuario seleccionado'));
       }
-    }
-
-        // if (state is UserInitial) {
-        //   return const Center(child: Text('No hay usuario seleccionado'));
-        // } else if (state is UserLoaded) {
-        //   return UserInformation(user: state.user);
-        // }
-        // return const Center(child: CircularProgressIndicator());
-        );
+    });
   }
 }
 
